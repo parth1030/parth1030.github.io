@@ -26,10 +26,16 @@
       <h2>Quantization</h2>
       <p> The first part of transfomring the TinyStories model is quantinzing from fp32 architecture to a int8 architecture to bring the size of the model down by a factor of 4, from appriximately 15MB to 3.9MB allowing it to fit across the approximately 4MB of storage onboard both Pico's combined. However qunatization can cause drops in accuracy. To ensure that the model doesn't produce word slop when running aboard the Picos I ran both the fp32 and int8 versions of the model on the same prompts:</p>
       <p>Prompt: <code>Once upon a time there was a little girl named Lily.</code></p>
-      <h3>FP32</h3>
-      <p>She loved to play outside in the sunshine. One day, she saw a big, shiny rock in the sky. She wanted to touch it, but it was too high. Lily's mommy told her that it was important to be careful and not touch things.</p>
-      <h3>INT8</h3>
-      <p>She loved to play outside and explore the world around her. One day, she found a big, shiny rock. She picked it up and showed it to her mommy. "Look, Mommy! I found a rock!" Lily exclaimed.</p>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+  <div>
+    <h3>FP32</h3>
+    <p>She loved to play outside in the sunshine. One day, she saw a big, shiny rock in the sky. She wanted to touch it, but it was too high. Lily's mommy told her that it was important to be careful and not touch things.</p>
+  </div>
+  <div>
+    <h3>INT8</h3>
+    <p>She loved to play outside and explore the world around her. One day, she found a big, shiny rock. She picked it up and showed it to her mommy. "Look, Mommy! I found a rock!" Lily exclaimed.</p>
+  </div>
+</div>
       <h2>Wiring and Sharding Setup</h2>
       <p>This is a diagram showing how the model will be sharded across the two picos and wired up together.</p>
       <img src="pico_diagram.png"  alt="demo" width=400/>
